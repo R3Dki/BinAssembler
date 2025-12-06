@@ -90,16 +90,15 @@ char BinAsmInterpreter(char in) {
 int main(int argc, char* argv[]) {
     if (argc != 3) { std::cout << "Wrong amount of arguments.\nUsage: binassembler <inputfile.doesntmatter> <outputfile.doesntmatter>" << std::endl; return 1;}
 
-    std::ifstream input(argv[1]);
+    std::ifstream input(argv[1], std::ios::binary);
     if (!input.is_open()) { std::cout << "Couldn't open input file." << std::endl; return 1; }
-    std::ofstream output(argv[2]);
+    std::ofstream output(argv[2], std::ios::binary);
     if (!output.is_open()) { std::cout << "Couldn't open output file." << std::endl; return 1; }
 
     
     bool lowerNibble = false;
-    char outChar = 0, finalChar = 0;
+    char outChar = 0, finalChar = 0, inChar = 0;
     while (!input.eof()) {
-        char inChar = 0;
         input.get(inChar);
 
         if (lineComment) {
@@ -129,7 +128,7 @@ int main(int argc, char* argv[]) {
             lowerNibble = true;
             continue;
         }
-
+        
         output.put(finalChar);
         finalChar = 0;
     }
